@@ -94,3 +94,8 @@ variable "kube_proxy_version" {
   type        = string
   default     = null
 }
+
+variable "vpc_cidr" {
+  description = "VPC CIDR block for security group rules"
+  type        = string
+}
