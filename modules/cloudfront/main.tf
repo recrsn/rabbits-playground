@@ -115,7 +115,10 @@ resource "aws_cloudfront_distribution" "main" {
   }
 
   tags = {
-    Name        = "${var.environment}-cloudfront"
-    Environment = var.environment
+    Name         = "${var.environment}-cloudfront"
+    Environment  = var.environment
+    ManagedBy    = "Terraform"
+    Service      = "CDN"
+    CostCenter   = var.cost_center
   }
 }

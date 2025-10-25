@@ -16,23 +16,13 @@ resource "aws_s3_bucket_versioning" "static_content" {
   }
 }
 
-resource "aws_s3_bucket_server_side_encryption_configuration" "static_content" {
-  bucket = aws_s3_bucket.static_content.id
-
-  rule {
-    apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
-    }
-  }
-}
-
 resource "aws_s3_bucket_public_access_block" "static_content" {
   bucket = aws_s3_bucket.static_content.id
 
-  block_public_acls       = true
-  block_public_policy     = true
-  ignore_public_acls      = true
-  restrict_public_buckets = true
+  block_public_acls       = false
+  block_public_policy     = false
+  ignore_public_acls      = false
+  restrict_public_buckets = false
 }
 
 resource "aws_s3_bucket_cors_configuration" "static_content" {
@@ -63,16 +53,6 @@ resource "aws_s3_bucket_versioning" "user_content" {
 
   versioning_configuration {
     status = var.enable_versioning ? "Enabled" : "Disabled"
-  }
-}
-
-resource "aws_s3_bucket_server_side_encryption_configuration" "user_content" {
-  bucket = aws_s3_bucket.user_content.id
-
-  rule {
-    apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
-    }
   }
 }
 
