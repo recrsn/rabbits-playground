@@ -77,3 +77,9 @@ variable "logging_prefix" {
   type        = string
   default     = "cloudfront/"
 }
+
+variable "cost_center" {
+  description = "Cost center tag for billing"
+  type        = number
+  default     = "engineering"
+}
